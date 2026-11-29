@@ -12,22 +12,24 @@
 #
 # test/serverspawn.sh ends the same way, with a new server instead.
 #
-# it runs in stages and waits for enter between them. servers and clients start
-# $GAP seconds apart (3 by default), so each one is up before the next.
+# it runs in stages and waits for enter between them. servers start $SGAP
+# seconds apart and clients $GAP seconds apart (0.5 by default for both), so
+# each one is up before the next.
 #
 # watch it live with: scripts/live.sh 6 3 test/serverfail.sh
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 . "$root/scripts/lib.sh"
 
-gap=${GAP:-3}
+gap=${GAP:-0.5}
+sgap=${SGAP:-0.5}
 
 start lc
 pause
 
 for i in 1 2 3; do
   server "$i"
-  sleep "$gap"
+  sleep "$sgap"
 done
 pause
 
@@ -42,7 +44,7 @@ pause
 
 kill_server 1
 ups 1 2
-sleep "$gap"
+sleep "$sgap"
 clients 3
 pause
 
