@@ -89,7 +89,7 @@ format :
 	clang-format -i $(srcs) $(hdrs)
 
 clean :
-	rm -rf $(root)/build $(root)/debug
+	rm -rf $(root)/build $(root)/debug $(root)/log
 
 # header dependencies from previous builds
 -include $(deps)

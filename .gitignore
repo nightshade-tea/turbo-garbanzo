@@ -3,3 +3,4 @@ debug/
 *.o
 *.d
 *.swp
+log/

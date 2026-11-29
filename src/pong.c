@@ -29,6 +29,9 @@
 /* "pong <ip>:<port>", built once in main  */
 static char pongmsg[PING_MSGBUFSZ];
 
+/* connections being served right now  */
+static _Atomic unsigned long conns;
+
 [[noreturn]]
 static void
 usage (void)
@@ -49,6 +52,9 @@ reply (int connfd)
 {
   char msg[PING_MSGBUFSZ];
 
+  ++conns;
+  pr_debugx ("connected clients: %lu (++)", conns);
+
   for (;;)
     {
       if (net_io_recvln (connfd, msg, sizeof msg) < 0)
@@ -60,6 +66,9 @@ reply (int connfd)
     }
 
   close (connfd);
+
+  --conns;
+  pr_debugx ("connected clients: %lu (--)", conns);
 }
 
 int
