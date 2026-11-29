@@ -3,7 +3,7 @@
 # scripts/clients.sh
 #
 # simulates m clients connecting to loadb on $LB (127.0.0.1 by default). they
-# start $GAP seconds apart (0.2 by default) and run in parallel, each sending
+# start $GAP seconds apart (2 by default) and run in parallel, each sending
 # one ping per second for k seconds. with random, each one runs for a random
 # 1..k seconds instead, so connections have different lengths.
 #
