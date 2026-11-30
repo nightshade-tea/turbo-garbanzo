@@ -47,8 +47,7 @@ LDFLAGS  += -pthread
 
 ifdef DEBUG
 CPPFLAGS += -DDEBUG
-CFLAGS   += -O0 -g -fsanitize=address,undefined
-LDFLAGS  += -fsanitize=address,undefined
+CFLAGS   += -O0 -g
 else
 CFLAGS   += -O2
 endif
